@@ -41,6 +41,10 @@ In addition to project-wide tasks (`dfx`, `mops`, `mo-dev`), the following tasks
 
 They use the `moc` configured in `mops.toml`, or the one bundled with `dfx` if none is configured.
 
+### Snippets
+
+Snippets are available for common constructs, such as `actor`, `pubquery`, `pubshared`, `switchopt`, `switchres`, `test`, and `suite`. See [snippets/motoko.json](./snippets/motoko.json) for the full list.
+
 ## Configuring
 
 ### Language Server Binary
