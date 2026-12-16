@@ -26,21 +26,36 @@ impl Motoko {
         language_server_id: &LanguageServerId,
         worktree: &Worktree,
     ) -> zed::Result<Command> {
-        let server_path = self.server_script_path(language_server_id)?;
-
-        let env = LspSettings::for_worktree(Self::LANGUAGE_SERVER_ID, worktree)
+        let binary = LspSettings::for_worktree(Self::LANGUAGE_SERVER_ID, worktree)
             .ok()
-            .and_then(|s| s.binary)
-            .and_then(|binary| binary.env);
+            .and_then(|s| s.binary);
+        let (path, arguments, env) = match binary {
+            Some(binary) => (binary.path, binary.arguments, binary.env),
+            None => (None, None, None),
+        };
+        let env = env.into_iter().flatten().collect();
 
+        // A user-specified binary takes precedence over the downloaded server.
+        if let Some(path) = path {
+            return Ok(zed::Command {
+                command: path,
+                args: arguments.unwrap_or_else(|| vec!["--stdio".to_string()]),
+                env,
+            });
+        }
+
+        let server_path = self.server_script_path(language_server_id)?;
         let current_dir =
             env::current_dir().map_err(|e| format!("failed to get current directory: {e}"))?;
         let script = current_dir.join(&server_path).to_string_lossy().to_string();
 
+        let mut args = vec![script];
+        args.extend(arguments.unwrap_or_else(|| vec!["--stdio".to_string()]));
+
         Ok(zed::Command {
             command: zed::node_binary_path()?,
-            args: vec![script, "--stdio".to_string()],
-            env: env.into_iter().flatten().collect(),
+            args,
+            env,
         })
     }
 
