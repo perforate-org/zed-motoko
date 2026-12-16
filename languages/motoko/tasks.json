@@ -79,7 +79,13 @@
   },
   {
     "label": "moc -r $ZED_FILENAME",
-    "command": "\"$(mops toolchain bin moc --fallback)\" $(mops sources) -r \"$ZED_FILE\""
+    "command": "sh",
+    "args": [
+      "-c",
+      "'moc=$(mops toolchain bin moc 2>/dev/null) || moc=$(dfx cache show 2>/dev/null)/moc || moc=moc; exec \"$moc\" $(mops sources) -r \"$1\"'",
+      "sh",
+      "\"$ZED_FILE\""
+    ]
   },
   {
     "label": "mops check $ZED_FILENAME",

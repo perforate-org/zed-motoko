@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Run buttons next to `test(...)` and `suite(...)` calls from `mo:test`, which run `mops test` for the current file.
-- Tasks to run the current file with `moc -r` (using the `moc` from the `mops.toml` toolchain or the one bundled with dfx) and type-check it with `mops check`.
+- Tasks to run the current file with `moc -r` (using the `moc` from the `mops.toml` toolchain, the one bundled with dfx, or `moc` on `PATH`) and type-check it with `mops check`.
 - icp-cli tasks: `icp network start -d`, `icp deploy`, and `icp network stop`.
 - Syntax-highlighted labels for completions (`name : Type`) and symbols (`module Name`, `class Name`, etc.).
 - `lsp.motoko-language-server.binary.path` and `binary.arguments` settings to use a custom language server.

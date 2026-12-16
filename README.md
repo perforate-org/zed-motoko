@@ -44,7 +44,7 @@ Project-wide tasks:
 
 Tasks for the current file:
 
-- `moc -r`: Run the file with the interpreter, using the `moc` configured in `mops.toml` or the one bundled with dfx if none is configured
+- `moc -r`: Run the file with the interpreter, using the `moc` from the `[toolchain]` section of `mops.toml`, or the one bundled with dfx (or `moc` on `PATH`) if none is configured
 - `mops check`: Type-check the file (and lint it if lintoko is configured)
 
 To add your own tasks, such as other `dfx` commands, define them in your project's `.zed/tasks.json`.
