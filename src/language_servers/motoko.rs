@@ -75,18 +75,47 @@ impl Motoko {
             return Ok(path.clone());
         }
 
+        match Self::install_server(language_server_id) {
+            Ok(server_path) => {
+                zed::set_language_server_installation_status(
+                    language_server_id,
+                    &zed::LanguageServerInstallationStatus::None,
+                );
+                self.cached_script_path = Some(server_path.clone());
+                Ok(server_path)
+            }
+            Err(e) => {
+                zed::set_language_server_installation_status(
+                    language_server_id,
+                    &zed::LanguageServerInstallationStatus::Failed(e.clone()),
+                );
+                Err(e)
+            }
+        }
+    }
+
+    /// Ensures the latest server is installed and returns its script path.
+    /// Falls back to an already installed server if the latest release cannot be fetched.
+    fn install_server(language_server_id: &LanguageServerId) -> Result<String> {
         zed::set_language_server_installation_status(
             language_server_id,
             &zed::LanguageServerInstallationStatus::CheckingForUpdate,
         );
 
-        let release = zed::latest_github_release(
+        let release = match zed::latest_github_release(
             GITHUB_REPOSITORY,
             zed::GithubReleaseOptions {
                 require_assets: true,
                 pre_release: false,
             },
-        )?;
+        ) {
+            Ok(release) => release,
+            Err(e) => {
+                return Self::find_installed_server().ok_or_else(|| {
+                    format!("failed to fetch the latest release of {GITHUB_REPOSITORY}: {e}")
+                });
+            }
+        };
 
         // Strip 'v' prefix from release.version if present
         let release_version = release
@@ -107,20 +136,43 @@ impl Motoko {
                 "https://github.com/{GITHUB_REPOSITORY}/releases/download/v{release_version}/{latest_package_name}.vsix"
             );
 
-            zed::download_file(
+            if let Err(e) = zed::download_file(
                 &download_url,
                 &latest_package_name,
                 zed::DownloadedFileType::Zip,
-            )
-            .map_err(|e| format!("failed to download {download_url}: {e}"))?;
+            ) {
+                return Self::find_installed_server()
+                    .ok_or_else(|| format!("failed to download {download_url}: {e}"));
+            }
 
-            // Clean up old packages after successful download
-            Self::clean_old_packages(&latest_package_name)
-                .map_err(|e| format!("failed to clean old packages: {e}"))?;
+            if !Self::server_exists(&server_path) {
+                return Err(format!(
+                    "downloaded package does not contain the server script: {server_path}"
+                ));
+            }
+
+            // Cleanup is best-effort; a failure here should not prevent the server from starting.
+            if let Err(e) = Self::clean_old_packages(&latest_package_name) {
+                eprintln!("failed to clean old packages: {e}");
+            }
         }
 
-        self.cached_script_path = Some(server_path.clone());
         Ok(server_path)
+    }
+
+    /// Returns the script path of the newest installed package, if any.
+    fn find_installed_server() -> Option<String> {
+        fs::read_dir(".")
+            .ok()?
+            .filter_map(std::result::Result::ok)
+            .filter_map(|entry| {
+                let name = entry.file_name().to_string_lossy().to_string();
+                let version = parse_version(name.strip_prefix(&format!("{PACKAGE_NAME}-"))?)?;
+                let server_path = format!("{name}/{SERVER_PATH}");
+                Self::server_exists(&server_path).then_some((version, server_path))
+            })
+            .max_by(|(a, _), (b, _)| a.cmp(b))
+            .map(|(_, server_path)| server_path)
     }
 
     /// Removes old vscode-motoko packages but keeps the latest one.
@@ -154,4 +206,9 @@ impl Motoko {
 
         Ok(())
     }
+}
+
+/// Parses a version string like `1.2.3` into comparable numeric components.
+fn parse_version(version: &str) -> Option<Vec<u64>> {
+    version.split('.').map(|part| part.parse().ok()).collect()
 }
