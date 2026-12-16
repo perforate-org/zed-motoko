@@ -1,12 +1,14 @@
 use std::{env, fs};
 use zed_extension_api::{
-    self as zed, Command, LanguageServerId, Result, Worktree, serde_json::Value,
+    self as zed, CodeLabel, Command, LanguageServerId, Result, Worktree,
+    lsp::{Completion, Symbol},
+    serde_json::Value,
     settings::LspSettings,
 };
 
 mod language_servers;
 
-use crate::language_servers::Motoko;
+use crate::language_servers::{Motoko, label_for_completion, label_for_symbol};
 
 /// Main extension for Motoko support in Zed
 struct MotokoExtension {
@@ -51,6 +53,28 @@ impl zed::Extension for MotokoExtension {
         match language_server_id.as_ref() {
             Motoko::LANGUAGE_SERVER_ID => Motoko::language_server_initialization_options(worktree),
             language_server_id => Err(format!("unknown language server: {language_server_id}")),
+        }
+    }
+
+    fn label_for_completion(
+        &self,
+        language_server_id: &LanguageServerId,
+        completion: Completion,
+    ) -> Option<CodeLabel> {
+        match language_server_id.as_ref() {
+            Motoko::LANGUAGE_SERVER_ID => label_for_completion(&completion),
+            _ => None,
+        }
+    }
+
+    fn label_for_symbol(
+        &self,
+        language_server_id: &LanguageServerId,
+        symbol: Symbol,
+    ) -> Option<CodeLabel> {
+        match language_server_id.as_ref() {
+            Motoko::LANGUAGE_SERVER_ID => label_for_symbol(&symbol),
+            _ => None,
         }
     }
 }
