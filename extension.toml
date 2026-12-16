@@ -8,7 +8,7 @@ repository = "https://github.com/perforate-org/zed-motoko"
 
 [grammars.motoko]
 repository = "https://github.com/christoph-dfinity/tree-sitter-motoko"
-rev = "61330bf575122b4a6298fc653f0c019c7bd8103a"
+rev = "e9bb0c8b0c3b4555c429fb4bcdbc7dee0646b8c5"
 
 [grammars.candid]
 repository = "https://github.com/perforate-org/tree-sitter-candid"
