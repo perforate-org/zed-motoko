@@ -2,31 +2,55 @@
   {
     "label": "dfx deploy --playground",
     "command": "dfx",
-    "args": ["deploy", "--playground"]
+    "args": [
+      "deploy",
+      "--playground"
+    ]
   },
   {
     "label": "mops sources",
     "command": "mops",
-    "args": ["sources"]
+    "args": [
+      "sources"
+    ]
   },
   {
     "label": "mops update",
     "command": "mops",
-    "args": ["update"]
+    "args": [
+      "update"
+    ]
   },
   {
     "label": "mo-dev --generate",
     "command": "mo-dev",
-    "args": ["--generate"]
+    "args": [
+      "--generate"
+    ]
   },
   {
     "label": "mo-dev --deploy",
     "command": "mo-dev",
-    "args": ["--deploy"]
+    "args": [
+      "--deploy"
+    ]
   },
   {
     "label": "mo-dev --test",
     "command": "mo-dev",
-    "args": ["--test"]
+    "args": [
+      "--test"
+    ]
+  },
+  {
+    "label": "mops test $ZED_STEM",
+    "command": "mops",
+    "args": [
+      "test",
+      "\"$ZED_STEM\""
+    ],
+    "tags": [
+      "motoko-test"
+    ]
   }
 ]
