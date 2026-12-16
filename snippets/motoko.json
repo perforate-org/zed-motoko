@@ -1,0 +1,97 @@
+{
+  "Persistent actor": {
+    "prefix": "actor",
+    "body": ["persistent actor ${1:Main} {", "  $0", "};"],
+    "description": "Persistent actor"
+  },
+  "Persistent actor class": {
+    "prefix": "actorclass",
+    "body": ["persistent actor class ${1:Main}($2) {", "  $0", "};"],
+    "description": "Persistent actor class"
+  },
+  "Module": {
+    "prefix": "module",
+    "body": ["module {", "  $0", "};"],
+    "description": "Module"
+  },
+  "Import": {
+    "prefix": "import",
+    "body": ["import ${1:Array} \"mo:core/${1:Array}\";"],
+    "description": "Import a module from mo:core"
+  },
+  "Function": {
+    "prefix": "func",
+    "body": ["func ${1:name}($2) : ${3:()} {", "  $0", "};"],
+    "description": "Function"
+  },
+  "Public update function": {
+    "prefix": "pubfunc",
+    "body": ["public func ${1:name}($2) : async ${3:()} {", "  $0", "};"],
+    "description": "Public update function"
+  },
+  "Public query function": {
+    "prefix": "pubquery",
+    "body": ["public query func ${1:name}($2) : async ${3:Text} {", "  $0", "};"],
+    "description": "Public query function"
+  },
+  "Public shared function with caller": {
+    "prefix": "pubshared",
+    "body": ["public shared ({ caller }) func ${1:name}($2) : async ${3:()} {", "  $0", "};"],
+    "description": "Public update function with access to the caller"
+  },
+  "Switch": {
+    "prefix": "switch",
+    "body": ["switch (${1:value}) {", "  case (${2:pattern}) { $0 };", "}"],
+    "description": "Switch expression"
+  },
+  "Switch on option": {
+    "prefix": "switchopt",
+    "body": ["switch (${1:value}) {", "  case (null) { $2 };", "  case (?${3:x}) { $0 };", "}"],
+    "description": "Switch on an option"
+  },
+  "Switch on result": {
+    "prefix": "switchres",
+    "body": ["switch (${1:value}) {", "  case (#ok(${2:x})) { $0 };", "  case (#err(${3:e})) { $4 };", "}"],
+    "description": "Switch on a result"
+  },
+  "If else": {
+    "prefix": "ifelse",
+    "body": ["if (${1:condition}) {", "  $2", "} else {", "  $0", "}"],
+    "description": "If-else expression"
+  },
+  "For loop": {
+    "prefix": "for",
+    "body": ["for (${1:x} in ${2:iter}) {", "  $0", "}"],
+    "description": "For loop"
+  },
+  "Option block": {
+    "prefix": "doopt",
+    "body": ["do ? {", "  $0", "}"],
+    "description": "Option block, where `!` unwraps options"
+  },
+  "Try catch": {
+    "prefix": "try",
+    "body": ["try {", "  $1", "} catch (${2:e}) {", "  $0", "}"],
+    "description": "Try-catch for async errors"
+  },
+  "Record type": {
+    "prefix": "typerecord",
+    "body": ["type ${1:Name} = {", "  ${2:field} : ${3:Text};", "};"],
+    "description": "Record type"
+  },
+  "Variant type": {
+    "prefix": "typevariant",
+    "body": ["type ${1:Name} = {", "  #${2:tag};", "};"],
+    "description": "Variant type"
+  },
+  "Test": {
+    "prefix": "test",
+    "body": ["test(", "  \"${1:name}\",", "  func() {", "    $0", "  },", ");"],
+    "description": "Test case (mo:test)"
+  },
+  "Suite": {
+    "prefix": "suite",
+    "body": ["suite(", "  \"${1:name}\",", "  func() {", "    $0", "  },", ");"],
+    "description": "Test suite (mo:test)"
+  }
+}

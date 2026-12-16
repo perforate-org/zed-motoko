@@ -5,6 +5,7 @@ version = "0.1.1"
 schema_version = 1
 authors = ["Yota Inomoto <yota@perforate.org>"]
 repository = "https://github.com/perforate-org/zed-motoko"
+snippets = "./snippets/motoko.json"
 
 [grammars.motoko]
 repository = "https://github.com/christoph-dfinity/tree-sitter-motoko"
