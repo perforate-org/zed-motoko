@@ -52,5 +52,13 @@
     "tags": [
       "motoko-test"
     ]
+  },
+  {
+    "label": "moc -r $ZED_FILENAME",
+    "command": "\"$(mops toolchain bin moc --fallback)\" $(mops sources) -r \"$ZED_FILE\""
+  },
+  {
+    "label": "moc --check $ZED_FILENAME",
+    "command": "\"$(mops toolchain bin moc --fallback)\" $(mops sources) --check \"$ZED_FILE\""
   }
 ]
