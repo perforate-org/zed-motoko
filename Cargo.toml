@@ -3,7 +3,7 @@ name = "zed-motoko"
 version = "0.1.1"
 edition = "2024"
 publish = false
-license = "Apache-2.0 or MIT"
+license = "Apache-2.0 OR MIT"
 authors = ["Yota Inomoto <yota@perforate.org>"]
 description = "Zed extension adding Motoko language Support"
 keywords = ["zed", "motoko"]
@@ -14,5 +14,4 @@ path = "src/motoko.rs"
 crate-type = ["cdylib"]
 
 [dependencies]
-log = "0.4"
 zed_extension_api = "0.7.0"

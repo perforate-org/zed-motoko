@@ -37,11 +37,10 @@ impl zed::Extension for MotokoExtension {
         server_id: &LanguageServerId,
         worktree: &Worktree,
     ) -> zed::Result<Option<Value>> {
-        if server_id.as_ref() == Motoko::LANGUAGE_SERVER_ID && let Some(motoko) = self.motoko.as_mut() {
-            return motoko.language_server_workspace_configuration(worktree)
+        match server_id.as_ref() {
+            Motoko::LANGUAGE_SERVER_ID => Motoko::language_server_workspace_configuration(worktree),
+            _ => Ok(None),
         }
-
-        Ok(None)
     }
 
     fn language_server_initialization_options(
@@ -50,10 +49,7 @@ impl zed::Extension for MotokoExtension {
         worktree: &Worktree,
     ) -> zed::Result<Option<Value>> {
         match language_server_id.as_ref() {
-            Motoko::LANGUAGE_SERVER_ID => {
-                let motoko = self.motoko.get_or_insert_with(Motoko::new);
-                motoko.language_server_initialization_options(worktree)
-            }
+            Motoko::LANGUAGE_SERVER_ID => Motoko::language_server_initialization_options(worktree),
             language_server_id => Err(format!("unknown language server: {language_server_id}")),
         }
     }
