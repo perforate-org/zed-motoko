@@ -26,7 +26,39 @@ For certain tasks:
 - [Mops](https://docs.mops.one/quick-start)
 - [mo-dev](https://github.com/caffeinelabs/motoko-dev-server#readme)
 
+## Features
+
+### Running tests
+
+A run button appears next to `test(...)` and `suite(...)` calls from [mo:test](https://mops.one/test). It runs `mops test` for the current file.
+
+### Tasks
+
+In addition to project-wide tasks (`dfx`, `mops`, `mo-dev`), the following tasks run on the current file:
+
+- `moc -r`: Run the file with the interpreter
+- `moc --check`: Type-check the file
+
+They use the `moc` configured in `mops.toml`, or the one bundled with `dfx` if none is configured.
+
 ## Configuring
+
+### Language Server Binary
+
+To use your own build of the language server, set `binary.path` (and optionally `binary.arguments`, which defaults to `["--stdio"]`):
+
+```jsonc
+{
+  "lsp": {
+    "motoko-language-server": {
+      "binary": {
+        "path": "/path/to/motoko-language-server",
+        "arguments": ["--stdio"]
+      }
+    }
+  }
+}
+```
 
 ### Formatter
 
