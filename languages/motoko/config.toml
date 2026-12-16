@@ -2,6 +2,7 @@ name = "Motoko"
 grammar = "motoko"
 path_suffixes = ["mo"]
 line_comments = ["// ", "/// "]
+block_comment = ["/* ", " */"]
 autoclose_before = ";:.,=}])>"
 brackets = [
     { start = "{", end = "}", close = true, newline = true },

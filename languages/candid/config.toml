@@ -2,6 +2,7 @@ name = "Candid"
 grammar = "candid"
 path_suffixes = ["did"]
 line_comments = ["// ", "/// "]
+block_comment = ["/* ", " */"]
 brackets = [
     { start = "{", end = "}", close = true, newline = true },
     { start = "[", end = "]", close = true, newline = true },
