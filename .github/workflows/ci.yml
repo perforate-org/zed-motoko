@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --target wasm32-wasip2 --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test
+
+      - name: Build extension
+        run: cargo build --release --target wasm32-wasip2
+
+      - name: Validate JSON files
+        run: |
+          for f in snippets/*.json languages/*/tasks.json; do
+            jq empty "$f" || exit 1
+          done
