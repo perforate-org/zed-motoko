@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Run buttons next to `test(...)` and `suite(...)` calls from `mo:test`, which run `mops test` for the current file.
-- Tasks to run (`moc -r`) and type-check (`moc --check`) the current file, using the `moc` from the `mops.toml` toolchain or the one bundled with `dfx`.
+- Tasks to run the current file with `moc -r` (using the `moc` from the `mops.toml` toolchain or the one bundled with dfx) and type-check it with `mops check`.
+- icp-cli tasks: `icp network start -d`, `icp deploy`, and `icp network stop`.
 - Syntax-highlighted labels for completions (`name : Type`) and symbols (`module Name`, `class Name`, etc.).
 - `lsp.motoko-language-server.binary.path` and `binary.arguments` settings to use a custom language server.
 - Motoko snippets for actors, functions, `switch`, types, and `mo:test`.
@@ -20,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- icp-cli is now the primary deployment tool in tasks and documentation. dfx is still used by `dfx deploy --playground` and the `mo-dev` tasks.
 - The language server is started with the worktree's shell environment, so it can find tools such as `npx`, `mops`, and `dfx` on the project's `PATH`. Variables in `binary.env` still take precedence.
 - Updated tree-sitter-motoko.
 

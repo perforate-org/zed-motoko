@@ -22,9 +22,10 @@ Motoko and Candid language support for [Zed](https://zed.dev/), allowing you to 
 
 For certain tasks:
 
-- [IC SDK](https://internetcomputer.org/docs/building-apps/getting-started/install)
+- [icp-cli](https://github.com/dfinity/icp-cli)
 - [Mops](https://docs.mops.one/quick-start)
 - [mo-dev](https://github.com/caffeinelabs/motoko-dev-server#readme)
+- [dfx](https://internetcomputer.org/docs/building-apps/getting-started/install) (legacy): for `dfx deploy --playground`, which has no icp-cli equivalent, and for `mo-dev --generate` / `mo-dev --deploy`, which use dfx
 
 ## Features
 
@@ -34,12 +35,19 @@ A run button appears next to `test(...)` and `suite(...)` calls from [mo:test](h
 
 ### Tasks
 
-In addition to project-wide tasks (`dfx`, `mops`, `mo-dev`), the following tasks run on the current file:
+Project-wide tasks:
 
-- `moc -r`: Run the file with the interpreter
-- `moc --check`: Type-check the file
+- `icp network start -d`, `icp deploy`, `icp network stop`: Run a local network and deploy with icp-cli
+- `dfx deploy --playground`: Deploy to the free, temporary playground (requires dfx)
+- `mops sources`, `mops update`
+- `mo-dev --generate`, `mo-dev --deploy`, `mo-dev --test` (`--generate` and `--deploy` require a dfx project)
 
-They use the `moc` configured in `mops.toml`, or the one bundled with `dfx` if none is configured.
+Tasks for the current file:
+
+- `moc -r`: Run the file with the interpreter, using the `moc` configured in `mops.toml` or the one bundled with dfx if none is configured
+- `mops check`: Type-check the file (and lint it if lintoko is configured)
+
+To add your own tasks, such as other `dfx` commands, define them in your project's `.zed/tasks.json`.
 
 ### Snippets
 

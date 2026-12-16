@@ -1,5 +1,29 @@
 [
   {
+    "label": "icp network start -d",
+    "command": "icp",
+    "args": [
+      "network",
+      "start",
+      "-d"
+    ]
+  },
+  {
+    "label": "icp deploy",
+    "command": "icp",
+    "args": [
+      "deploy"
+    ]
+  },
+  {
+    "label": "icp network stop",
+    "command": "icp",
+    "args": [
+      "network",
+      "stop"
+    ]
+  },
+  {
     "label": "dfx deploy --playground",
     "command": "dfx",
     "args": [
@@ -58,7 +82,11 @@
     "command": "\"$(mops toolchain bin moc --fallback)\" $(mops sources) -r \"$ZED_FILE\""
   },
   {
-    "label": "moc --check $ZED_FILENAME",
-    "command": "\"$(mops toolchain bin moc --fallback)\" $(mops sources) --check \"$ZED_FILE\""
+    "label": "mops check $ZED_FILENAME",
+    "command": "mops",
+    "args": [
+      "check",
+      "\"$ZED_FILE\""
+    ]
   }
 ]
