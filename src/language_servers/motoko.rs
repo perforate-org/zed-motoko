@@ -33,7 +33,14 @@ impl Motoko {
             Some(binary) => (binary.path, binary.arguments, binary.env),
             None => (None, None, None),
         };
-        let env = env.into_iter().flatten().collect();
+        // Start from the worktree's shell environment so the server can find tools such
+        // as `npx`, `mops`, and `dfx` on the project's PATH (including direnv setups).
+        // Variables from the settings take precedence.
+        let mut shell_env = worktree.shell_env();
+        let settings_env: Vec<(String, String)> = env.into_iter().flatten().collect();
+        shell_env.retain(|(key, _)| !settings_env.iter().any(|(k, _)| k == key));
+        shell_env.extend(settings_env);
+        let env = shell_env;
 
         // A user-specified binary takes precedence over the downloaded server.
         if let Some(path) = path {
